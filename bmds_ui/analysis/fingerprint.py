@@ -17,6 +17,18 @@ OUTPUT_FIELDS = (
 )
 
 
+def _effective_mcmc_options(inputs: dict):
+    """MCMC options only affect LOUS Bayesian models.
+
+    Return None when no LOUD Bayesian model is selected, so stale
+    stored options can't change the fingerprint.
+    """
+    models = inputs.get("models") or {}
+    if models.get("loud_bayesian"):
+        return inputs.get("mcmc_options")
+    return None
+
+
 def build_fingerprint(inputs: dict, outputs: dict) -> str:
     payload = {
         "fingerprint_format": "BMDS-v1-sha256",
@@ -25,6 +37,7 @@ def build_fingerprint(inputs: dict, outputs: dict) -> str:
             "analysis_name": inputs.get("analysis_name", ""),
             "analysis_description": inputs.get("analysis_description", ""),
             "recommender": inputs.get("recommender"),
+            "mcmc_options": _effective_mcmc_options(inputs),
         },
         "outputs": {key: outputs[key] for key in OUTPUT_FIELDS},
     }

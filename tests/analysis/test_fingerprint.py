@@ -52,6 +52,18 @@ def _sample_outputs() -> dict:
     }
 
 
+def _with_loud(inputs: dict, mcmc: dict | None = None) -> dict:
+    data = deepcopy(inputs)
+    data["models"]["loud_bayesian"] = [{"model": "Power", "prior_weight": 1.0, "dist_type": 1}]
+    if mcmc is not None:
+        data["mcmc_options"] = deepcopy(mcmc)
+    return data
+
+
+MCMC_A = {"iterations_per_chain": 50000, "burnin": 5000, "seed": 0, "n_chains": 1}
+MCMC_B = {"iterations_per_chain": 50000, "burnin": 5000, "seed": 1, "n_chains": 1}
+
+
 def _reversed_dict_order(obj):
     if isinstance(obj, dict):
         return {k: _reversed_dict_order(v) for k, v in reversed(list(obj.items()))}
@@ -117,6 +129,33 @@ class TestFingerprintContract:
 
         assert fp1 != fp2
 
+    def test_mcmc_options_change_fingerprint_when_loud_selected(self):
+        outputs = _sample_outputs()
+        fp1 = build_fingerprint(_with_loud(_sample_inputs(), MCMC_A), outputs)
+        fp2 = build_fingerprint(_with_loud(_sample_inputs(), MCMC_B), outputs)
+        assert fp1 != fp2
+
+    def test_mcmc_options_ignored_when_loud_not_selected(self):
+        outputs = _sample_outputs()
+        base = _sample_inputs()
+
+        with_a = deepcopy(base)
+        with_a["mcmc_options"] = deepcopy(MCMC_A)
+        with_b = deepcopy(base)
+        with_b["mcmc_options"] = deepcopy(MCMC_B)
+
+        fp_none = build_fingerprint(base, outputs)
+        assert build_fingerprint(with_a, outputs) == fp_none
+        assert build_fingerprint(with_b, outputs) == fp_none
+
+    def test_mcmc_options_absent_equals_none(self):
+        outputs = _sample_outputs()
+        absent = _with_loud(_sample_inputs())
+        explicit_none = deepcopy(absent)
+        explicit_none["mcmc_options"] = None
+
+        assert build_fingerprint(absent, outputs) == build_fingerprint(explicit_none, outputs)
+
     def test_nonfinite_values_rejected(self):
         inputs = _sample_inputs()
         outputs = _sample_outputs()
@@ -126,7 +165,7 @@ class TestFingerprintContract:
             build_fingerprint(inputs, outputs)
 
     def test_inputs_outputs_not_mutated(self):
-        inputs = _sample_inputs()
+        inputs = _with_loud(_sample_inputs(), MCMC_A)
         outputs = _sample_outputs()
         i0 = deepcopy(inputs)
         o0 = deepcopy(outputs)
