@@ -64,6 +64,9 @@ class AnalysisSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
+        if self.context.get("include_full_outputs", False):
+            return data
+
         outputs = data.get("outputs")
         if outputs and isinstance(outputs.get("outputs"), list):
             outputs["outputs"] = [

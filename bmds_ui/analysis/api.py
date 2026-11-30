@@ -65,15 +65,17 @@ class AnalysisViewset(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
 
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        serializer = self.get_serializer(instance)
-        data = serializer.data
-
         expected = request.query_params.get("expected_fingerprint")
         if expected is None:
+            serializer = self.get_serializer(instance)
+            data = serializer.data
             return Response(data)
 
         if not expected:
             raise exceptions.ValidationError("An expected fingerprint is required.")
+
+        serializer = self.get_serializer(instance, context={"include_full_outputs": True})
+        data = serializer.data
 
         candidate = data.get("analysis_fingerprint")
         if candidate is None:

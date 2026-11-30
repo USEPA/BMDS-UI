@@ -182,6 +182,10 @@ class TestFingerprintLifecycleIntegration:
         assert pinned.status_code == 200
         assert pinned["Cache-Control"] == "no-store"
         assert pinned.json()["analysis_fingerprint"] == expected
+        first_output = pinned.json()["outputs"]["outputs"][0]
+        assert first_output["dataset_index"] == 0
+        assert first_output["option_index"] == 0
+        assert "frequentist" in first_output
 
         # mismatch returns 409 conflict
         mismatch = client.get(detail_url, {"expected_fingerprint": expected[:-1] + "0"})
