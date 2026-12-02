@@ -411,10 +411,10 @@ class DataStore {
             return;
         }
         const {mainStore} = this.rootStore,
-            label = DEGREE_LABELS[MainStore.model_type] ?? "Degree";
-        detail = changes
-            .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
-            .join("; ");
+            label = DEGREE_LABELS[MainStore.model_type] ?? "Degree",
+            detail = changes
+                .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
+                .join("; ");
         mainStore.showToast(
             `${label} Adjusted`,
             `The selected degree exceeded the number of dose groups.\n${detail}`
