@@ -16,7 +16,6 @@ analysis_pks = [
     ("2f86f324-911d-4194-97d1-fc7c3f5d0c72", "multitumor"),
 ]
 
-DEGREE_SELECT = "TODO??"
 logger = logging.getLogger(__name__)
 
 
@@ -128,23 +127,32 @@ class TestContinuousIntegration(PlaywrightTestCase):
         # example doses: 0, 50, 100, 200, 400 -> 5 dose groups, max degree 4
         page.get_by_role("button", name="Load an example dataset").click()
 
-        degree = page.locator(DEGREE_SELECT)
+        options_table = page.locator(
+            "table", has=page.locator("th", has_text="Maximum Polynomial Degree")
+        )
+        degree = options_table.locator("tbody tr").first.locator("td").nth(2).locator("select")
+
+        rows = page.locator("#dataset-table tbody tr")
+        toast_header = page.get_by_text("Maximum Polynomial Degree Adjusted")
+
+        page.get_by_role("link", name="Settings").click()
         degree.select_option("3")
 
-        rows = page.locator("table tbody tr")
-        toast_header = page.get_by_text("Maximum Degree Adjusted")
-
         # delete dose 400 -> 4 groups, max 3: user's degree kept, no toast
+        page.get_by_role("link", name="Data").click()
         rows.nth(4).locator("button.btn-danger").click()
         expect(rows).to_have_count(4)
-        expect(degree).to_have_value("3")
         expect(toast_header).to_have_count(0)
+        page.get_by_role("link", name="Settings").click()
+        expect(degree).to_have_value("3")
 
         # delete dose 200 -> 3 groups, max 2: degree lowered and user warned
+        page.get_by_role("link", name="Data").click()
         rows.nth(3).locator("button.btn-danger").click()
         expect(rows).to_have_count(3)
-        expect(degree).to_have_value("2")
         expect(toast_header).to_be_visible()
+        page.get_by_role("link", name="Settings").click()
+        expect(degree).to_have_value("2")
 
     def test_dichotomous(self):
         # create new analysis and make sure we can execute, view results, and view read-only page

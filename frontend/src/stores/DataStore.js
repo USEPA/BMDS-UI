@@ -8,9 +8,16 @@ import {
     getDefaultDataset,
     getExampleData,
 } from "@/constants/dataConstants";
-import {MODEL_CONTINUOUS} from "@/constants/mainConstants";
+import {MODEL_CONTINUOUS, MODEL_DICHOTOMOUS, MODEL_MULTI_TUMOR} from "@/constants/mainConstants";
 import {getDrDatasetPlotData, getDrLayout} from "@/constants/plotting";
 import {getHeaders, toCSV} from "../common";
+import MainStore from "./MainStore";
+
+const DEGREE_LABELS = {
+    [MODEL_CONTINUOUS]: "Maximum Polynomial Degree",
+    [MODEL_DICHOTOMOUS]: "Maximum Multistage Degree",
+    [MODEL_MULTI_TUMOR]: "Degree",
+};
 
 const isBlank = v => v === "" || v === null || v === undefined || Number.isNaN(v);
 
@@ -404,11 +411,12 @@ class DataStore {
             return;
         }
         const {mainStore} = this.rootStore,
-            detail = changes
-                .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
-                .join("; ");
+            label = DEGREE_LABELS[MainStore.model_type] ?? "Degree";
+        detail = changes
+            .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
+            .join("; ");
         mainStore.showToast(
-            "Maximum Degree Adjusted",
+            `${label} Adjusted`,
             `The selected degree exceeded the number of dose groups.\n${detail}`
         );
         window.setTimeout(mainStore.hideToast, 10000);
