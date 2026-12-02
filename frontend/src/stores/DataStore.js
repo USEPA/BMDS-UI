@@ -184,7 +184,7 @@ class DataStore {
     }
 
     @action.bound updateOptionDegree() {
-        // whenever the number of doses change, change the default degree
+        // sets the default degree for a newly created dataset
         this.rootStore.dataOptionStore.updateDefaultDegree(this.selectedDataset);
         this.rootStore.mainStore.setInputsChangedFlag();
     }
@@ -408,7 +408,7 @@ class DataStore {
                 .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
                 .join("; ");
         mainStore.showToast(
-            "Maximum Polynomial Degree Adjusted",
+            "Maximum Degree Adjusted",
             `The selected degree exceeded the number of dose groups.\n${detail}`
         );
         window.setTimeout(mainStore.hideToast, 10000);

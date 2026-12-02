@@ -171,7 +171,6 @@ class OutputStore {
 
     @computed get selectedFrequentist() {
         const output = this.selectedOutput;
-        console.log(output);
         if (output) {
             return output.frequentist || output.session || null;
         }
