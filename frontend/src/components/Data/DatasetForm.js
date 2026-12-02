@@ -19,7 +19,7 @@ const DatasetFormRow = props => {
                 return (
                     <td key={index}>
                         <FloatInput
-                            value={props.row[column]}
+                            value={props.row[column] ?? ""}
                             onChange={value => props.onChange(column, value, props.rowIdx)}
                         />
                     </td>

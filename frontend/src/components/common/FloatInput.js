@@ -23,7 +23,7 @@ class FloatInput extends Component {
                     disabled={disabled}
                     className={className}
                     type="number"
-                    value={value}
+                    value={value ?? ""}
                     onChange={e => {
                         const value = parseFloat(e.target.value);
                         onChange(_.isFinite(value) ? value : "");

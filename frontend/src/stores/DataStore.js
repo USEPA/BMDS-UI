@@ -12,6 +12,8 @@ import {MODEL_CONTINUOUS} from "@/constants/mainConstants";
 import {getDrDatasetPlotData, getDrLayout} from "@/constants/plotting";
 import {getHeaders, toCSV} from "../common";
 
+const isBlank = v => v === "" || v === null || v === undefined || Number.isNaN(v);
+
 let validateTabularData = function (text, columns) {
     let data = [],
         errors = [];
@@ -203,7 +205,7 @@ class DataStore {
                 rows = _.zip(...keys.map(key => dataset[key]));
             // splice out indices where all row properties are blank
             _.forEachRight(rows, (row, index) => {
-                let isEmpty = _.every(row, e => e == "");
+                let isEmpty = _.every(row, isBlank);
                 if (isEmpty) {
                     keys.forEach(key => dataset[key].splice(index, 1));
                 }
