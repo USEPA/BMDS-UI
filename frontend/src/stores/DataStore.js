@@ -411,7 +411,7 @@ class DataStore {
             return;
         }
         const {mainStore} = this.rootStore,
-            label = DEGREE_LABELS[MainStore.model_type] ?? "Degree",
+            label = DEGREE_LABELS[mainStore.model_type] ?? "Degree",
             detail = changes
                 .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
                 .join("; ");
