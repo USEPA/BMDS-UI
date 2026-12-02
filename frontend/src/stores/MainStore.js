@@ -113,6 +113,7 @@ class MainStore {
     @action.bound
     async saveAnalysis() {
         this.rootStore.dataStore.cleanRows();
+        this.rootStore.dataStore.validateAllDegrees();
         const url = this.config.editSettings.patchInputUrl,
             {csrfToken} = this.config.editSettings,
             revision = this.fingerprintEditRevision;

@@ -192,7 +192,8 @@ class DataStore {
     @action.bound loadExampleData() {
         const exampleData = getExampleData(this.selectedDataset.metadata.model_type);
         _.extend(this.selectedDataset, exampleData);
-        this.updateOptionDegree(this.selectedDataset);
+        this.validateSelectedDegree();
+        this.rootStore.mainStore.setInputsChangedFlag();
 
         this.datasetChanged();
     }
@@ -230,7 +231,7 @@ class DataStore {
                 dataset[key].splice(index, 1);
             }
         });
-        this.updateOptionDegree(dataset);
+        this.validateSelectedDegree();
         this.rootStore.mainStore.setInputsChangedFlag();
 
         this.datasetChanged();
@@ -398,6 +399,34 @@ class DataStore {
         return this.selectedDatasetId !== null;
     }
 
+    @action.bound notifyDegreeChanges(changes) {
+        if (changes.length === 0) {
+            return;
+        }
+        const {mainStore} = this.rootStore,
+            detail = changes
+                .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
+                .join("; ");
+        mainStore.showToast(
+            "Maximum Polynomial Degree Adjusted",
+            `The selected degree exceeded the number of dose groups.\n${detail}`
+        );
+        window.setTimeout(mainStore.hideToast, 10000);
+    }
+
+    @action.bound validateSelectedDegree() {
+        const change = this.rootStore.dataOptionStore.validateDegree(this.selectedDataset);
+        this.notifyDegreeChanges(change ? [change] : []);
+    }
+
+    @action.bound validateAllDegrees() {
+        const changes = this.datasets
+            .map(dataset => this.rootStore.dataOptionStore.validateDegree(dataset))
+            .filter(Boolean);
+        this.notifyDegreeChanges(changes);
+        return changes;
+    }
+
     // *** TABULAR MODAL DATASET ***
     @observable showTabularModal = false;
     @observable tabularModalError = "";
@@ -458,7 +487,8 @@ class DataStore {
             dataset[key] = value;
         });
         this.datasets[index] = dataset;
-        this.updateOptionDegree(dataset);
+        this.validateSelectedDegree();
+        this.rootStore.mainStore.setInputsChangedFlag();
         this.toggleDatasetModal();
     }
     // *** END TABULAR MODAL DATASET ***
