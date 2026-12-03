@@ -114,6 +114,14 @@ class MainStore {
     async saveAnalysis() {
         this.rootStore.dataStore.cleanRows();
         this.rootStore.dataStore.validateAllDegrees();
+        const unsupported = this.rootStore.dataOptionStore.unsupportedDegreeDatasetNames;
+        if (unsupported.length > 0) {
+            this.setInputsChangedFlag();
+            this.errorMessage =
+                `Maximum Polynomial Degree 1 is no longer supported (use the Linear model). ` +
+                `Select a degree for: ${unsupported.join(", ")}.`;
+            return;
+        }
         const url = this.config.editSettings.patchInputUrl,
             {csrfToken} = this.config.editSettings,
             revision = this.fingerprintEditRevision;
