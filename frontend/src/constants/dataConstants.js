@@ -239,15 +239,23 @@ export const DATA_CONTINUOUS_SUMMARY = "CS",
             return 0; // auto
         }
         const n = getNumDoseGroups(dataset) - 1;
-        return _.clamp(n, 1, 3);
+        // continuous Polynomial starts at 2; degree 1 is the Linear model so this option was discontinued on 03DEC2026
+        return _.clamp(n, dtype === Dtype.CONTINUOUS ? 2 : 1, 3);
     },
     getDegreeOptions = function (dtype, dataset) {
-        const maxDegree = Math.max(Math.min(8, getNumDoseGroups(dataset) - 1), 1),
-            options = _.cloneDeep(allDegreeOptions).filter(d => d.value <= maxDegree);
+        const isContinuous = dtype === Dtype.CONTINUOUS,
+            maxDegree = Math.max(Math.min(8, getNumDoseGroups(dataset) - 1), isContinuous ? 2 : 1);
+        let options = _.cloneDeep(allDegreeOptions).filter(d => d.value <= maxDegree);
+        if (isContinuous) {
+            options = options.filter(d => d.value !== 1);
+        }
         if (dtype === Dtype.MULTI_TUMOR) {
             options[0].label = "auto";
         }
         return options;
+    },
+    isUnsupportedDegree = function (dtype, degree) {
+        return dtype === Dtype.CONTINUOUS && degree === 1;
     },
     getValidDegree = function (dtype, dataset, degree) {
         const maxDegree = _.last(getDegreeOptions(dtype, dataset)).value;

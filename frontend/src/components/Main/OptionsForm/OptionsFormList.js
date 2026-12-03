@@ -28,7 +28,8 @@ class OptionsFormList extends Component {
             optionsList = toJS(optionsStore.optionsList),
             distTypeHelpText =
                 "If lognormal is selected, only the Exponential models can be executed. Other models will be removed during the execution process and will not be shown in the outputs.",
-            tailProbabilityHelpText = "Only used for Hybrid models.";
+            tailProbabilityHelpText = "Only used for Hybrid models.",
+            BMRHelpText = "The LOUD method only accepts Std. Dev. and Rel. Dev. BMRs";
         return (
             <div>
                 <div className="panel panel-default">
@@ -39,7 +40,10 @@ class OptionsFormList extends Component {
                                     <th>Option Set #</th>
                                     {modelType === MODEL_CONTINUOUS ? (
                                         <>
-                                            <th>BMR Type</th>
+                                            <th>
+                                                BMR Type
+                                                <HelpTextPopover content={BMRHelpText} />
+                                            </th>
                                             <th>BMRF</th>
                                             <th>
                                                 Tail Probability
