@@ -8,9 +8,18 @@ import {
     getDefaultDataset,
     getExampleData,
 } from "@/constants/dataConstants";
-import {MODEL_CONTINUOUS} from "@/constants/mainConstants";
+import {MODEL_CONTINUOUS, MODEL_DICHOTOMOUS, MODEL_MULTI_TUMOR} from "@/constants/mainConstants";
 import {getDrDatasetPlotData, getDrLayout} from "@/constants/plotting";
 import {getHeaders, toCSV} from "../common";
+import MainStore from "./MainStore";
+
+const DEGREE_LABELS = {
+    [MODEL_CONTINUOUS]: "Maximum Polynomial Degree",
+    [MODEL_DICHOTOMOUS]: "Maximum Multistage Degree",
+    [MODEL_MULTI_TUMOR]: "Degree",
+};
+
+const isBlank = v => v === "" || v === null || v === undefined || Number.isNaN(v);
 
 let validateTabularData = function (text, columns) {
     let data = [],
@@ -182,7 +191,7 @@ class DataStore {
     }
 
     @action.bound updateOptionDegree() {
-        // whenever the number of doses change, change the default degree
+        // sets the default degree for a newly created dataset
         this.rootStore.dataOptionStore.updateDefaultDegree(this.selectedDataset);
         this.rootStore.mainStore.setInputsChangedFlag();
     }
@@ -190,7 +199,8 @@ class DataStore {
     @action.bound loadExampleData() {
         const exampleData = getExampleData(this.selectedDataset.metadata.model_type);
         _.extend(this.selectedDataset, exampleData);
-        this.updateOptionDegree(this.selectedDataset);
+        this.validateSelectedDegree();
+        this.rootStore.mainStore.setInputsChangedFlag();
 
         this.datasetChanged();
     }
@@ -203,7 +213,7 @@ class DataStore {
                 rows = _.zip(...keys.map(key => dataset[key]));
             // splice out indices where all row properties are blank
             _.forEachRight(rows, (row, index) => {
-                let isEmpty = _.every(row, e => e == "");
+                let isEmpty = _.every(row, isBlank);
                 if (isEmpty) {
                     keys.forEach(key => dataset[key].splice(index, 1));
                 }
@@ -228,7 +238,7 @@ class DataStore {
                 dataset[key].splice(index, 1);
             }
         });
-        this.updateOptionDegree(dataset);
+        this.validateSelectedDegree();
         this.rootStore.mainStore.setInputsChangedFlag();
 
         this.datasetChanged();
@@ -396,6 +406,35 @@ class DataStore {
         return this.selectedDatasetId !== null;
     }
 
+    @action.bound notifyDegreeChanges(changes) {
+        if (changes.length === 0) {
+            return;
+        }
+        const {mainStore} = this.rootStore,
+            label = DEGREE_LABELS[mainStore.model_type] ?? "Degree",
+            detail = changes
+                .map(c => `${c.datasetName}: degree changed from ${c.previous} to ${c.current}`)
+                .join("; ");
+        mainStore.showToast(
+            `${label} Adjusted`,
+            `The selected degree exceeded the number of dose groups.\n${detail}`
+        );
+        window.setTimeout(mainStore.hideToast, 10000);
+    }
+
+    @action.bound validateSelectedDegree() {
+        const change = this.rootStore.dataOptionStore.validateDegree(this.selectedDataset);
+        this.notifyDegreeChanges(change ? [change] : []);
+    }
+
+    @action.bound validateAllDegrees() {
+        const changes = this.datasets
+            .map(dataset => this.rootStore.dataOptionStore.validateDegree(dataset))
+            .filter(Boolean);
+        this.notifyDegreeChanges(changes);
+        return changes;
+    }
+
     // *** TABULAR MODAL DATASET ***
     @observable showTabularModal = false;
     @observable tabularModalError = "";
@@ -456,7 +495,8 @@ class DataStore {
             dataset[key] = value;
         });
         this.datasets[index] = dataset;
-        this.updateOptionDegree(dataset);
+        this.validateSelectedDegree();
+        this.rootStore.mainStore.setInputsChangedFlag();
         this.toggleDatasetModal();
     }
     // *** END TABULAR MODAL DATASET ***

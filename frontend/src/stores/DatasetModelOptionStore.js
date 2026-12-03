@@ -1,7 +1,7 @@
 import _ from "lodash";
 import {action, computed, observable} from "mobx";
 
-import {datasetOptions, getDefaultDegree} from "@/constants/dataConstants";
+import {datasetOptions, getDefaultDegree, getValidDegree} from "@/constants/dataConstants";
 
 class DatasetModelOptionStore {
     constructor(rootStore) {
@@ -44,6 +44,24 @@ class DatasetModelOptionStore {
     }
     @action.bound getDataset(option) {
         return _.find(this.rootStore.dataStore.datasets, d => d.metadata.id === option.dataset_id);
+    }
+
+    @action.bound validateDegree(dataset) {
+        const index = _.findIndex(this.options, d => d.dataset_id === dataset.metadata.id);
+        if (index === -1) {
+            return null;
+        }
+        const option = this.options[index];
+        if (option.degree === undefined) {
+            return null;
+        }
+        const valid = getValidDegree(this.getModelType, dataset, option.degree);
+        if (valid === option.degree) {
+            return null;
+        }
+        const previous = option.degree;
+        option.degree = valid;
+        return {datasetName: dataset.metadata.name, previous, current: valid};
     }
 }
 

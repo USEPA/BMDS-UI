@@ -26,7 +26,9 @@ class StatusToast extends Component {
                 <Toast.Header className="bg-danger text-white" closeButton={false}>
                     {mainStore.toastHeader}
                 </Toast.Header>
-                <Toast.Body className="bg-white">{mainStore.toastMessage}</Toast.Body>
+                <Toast.Body className="bg-white" style={{whiteSpace: "pre-line"}}>
+                    {mainStore.toastMessage}
+                </Toast.Body>
             </Toast>
         );
     }

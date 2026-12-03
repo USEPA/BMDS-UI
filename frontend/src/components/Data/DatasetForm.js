@@ -19,7 +19,7 @@ const DatasetFormRow = props => {
                 return (
                     <td key={index}>
                         <FloatInput
-                            value={props.row[column]}
+                            value={props.row[column] ?? ""}
                             onChange={value => props.onChange(column, value, props.rowIdx)}
                         />
                     </td>
@@ -118,7 +118,7 @@ class DatasetForm extends Component {
                     </div>
                 </div>
                 <ErrorMessage error={errorText} />
-                <table className="table table-sm text-center">
+                <table id="dataset-table" className="table table-sm text-center">
                     <thead>
                         <tr className="bg-custom text-center">
                             {columnNames.map((item, index) => (

@@ -248,4 +248,8 @@ export const DATA_CONTINUOUS_SUMMARY = "CS",
             options[0].label = "auto";
         }
         return options;
+    },
+    getValidDegree = function (dtype, dataset, degree) {
+        const maxDegree = _.last(getDegreeOptions(dtype, dataset)).value;
+        return degree > maxDegree ? maxDegree : degree;
     };
