@@ -24,7 +24,7 @@ class CochranArmitageTable extends Component {
                     </colgroup>
                     <tbody>
                         {rows
-                            .filter(d => !_.isNull(d) && d[0] !== "name")
+                            .filter(d => d[0] !== "name")
                             .map((d, i) => {
                                 return (
                                     <tr key={i}>

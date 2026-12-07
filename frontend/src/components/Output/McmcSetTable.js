@@ -36,16 +36,14 @@ class McmcSetTable extends Component {
                         <col width="40%" />
                     </colgroup>
                     <tbody>
-                        {rows
-                            .filter(d => !_.isNull(d))
-                            .map((d, i) => {
-                                return (
-                                    <tr key={i}>
-                                        <th className="bg-custom">{d[0]}</th>
-                                        <td>{d[1]}</td>
-                                    </tr>
-                                );
-                            })}
+                        {rows.map((d, i) => {
+                            return (
+                                <tr key={i}>
+                                    <th className="bg-custom">{d[0]}</th>
+                                    <td>{d[1]}</td>
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
             </>
