@@ -9,6 +9,17 @@ from .selectors import AnalysisSelectedSchema  # noqa: F401
 from .session import validate_session
 
 
+def align_dataset_options(data: dict) -> None:
+    """Reorder dataset_options to match datasets by dataset_id, in place."""
+    datasets = data.get("datasets") or []
+    options = data.get("dataset_options") or []
+    by_id = {o.get("dataset_id"): o for o in options}
+    ds_ids = [d.get("metadata", {}).get("id") for d in datasets]
+    # only reorder when it's a clean 1:1 match. Otherwise let validation report the problem
+    if len(by_id) == len(options) == len(ds_ids) and set(ds_ids) == set(by_id):
+        data["dataset_options"] = [by_id[i] for i in ds_ids]
+
+
 def validate_input(data: dict, partial: bool = False) -> None:
     """
     Validate input payload.
