@@ -165,6 +165,7 @@ class AnalysisViewset(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
         if not isinstance(data, dict):
             raise exceptions.ValidationError("A `data` object is required")
 
+        validators.align_dataset_options(data)
         try:
             validators.validate_input(data, partial=partial)
         except ValidationError as err:
