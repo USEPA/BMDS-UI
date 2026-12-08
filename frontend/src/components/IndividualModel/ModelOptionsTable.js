@@ -47,7 +47,7 @@ class ModelOptionsTable extends Component {
                 ["BMRF", ff(model.settings.bmr)],
                 ["Distribution Type", getLabel(model.settings.disttype, distTypeOptions)],
                 ["Direction", model.settings.is_increasing ? "Up" : "Down"],
-                ["Confidence Level (one sided)", ff(1- model.settings.alpha)],
+                ["Confidence Level (one sided)", ff(1 - model.settings.alpha)],
                 isHybridBmr(model.settings.bmr_type)
                     ? ["Tail Probability", ff(model.settings.tail_prob)]
                     : null,

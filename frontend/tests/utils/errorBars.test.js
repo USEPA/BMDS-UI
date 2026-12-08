@@ -5,7 +5,6 @@ describe("utils/errorBars", function () {
     describe("inv_tdist_05", function () {
         it("handles out of bounds", function () {
             assert.ok(isNaN(inv_tdist_05(0)));
-            assert.ok(isNaN(inv_tdist_05(351)));
         });
         it("approximated values are close to expected", function () {
             assert.isClose(inv_tdist_05(1), 12.706, 1e-2);
@@ -14,6 +13,12 @@ describe("utils/errorBars", function () {
             assert.isClose(inv_tdist_05(30), 2.042, 1e-2);
             assert.isClose(inv_tdist_05(250), 1.969, 1e-2);
             assert.isClose(inv_tdist_05(350), 1.969, 1e-2);
+        });
+        it("uses large-sample approximation beyond regression range", function () {
+            // expected values from scipy.stats.t.ppf(0.975, df)
+            assert.isClose(inv_tdist_05(351), 1.966746, 1e-4);
+            assert.isClose(inv_tdist_05(1000), 1.962339, 1e-4);
+            assert.isClose(inv_tdist_05(100000), 1.959988, 1e-4);
         });
     });
 
@@ -41,6 +46,20 @@ describe("utils/errorBars", function () {
 
             assert.allClose(resp.arrayminus, [0.38, 0.72], 0.01);
             assert.allClose(resp.array, [0.37, 0.72], 0.01);
+        });
+        it("uses correct critical value for large N", function () {
+            // se = 1, so the half-width equals the critical value;
+            // the old 2.04 fallback would fail this test
+            const dataset = {
+                doses: [0],
+                ns: [352],
+                stdevs: [Math.sqrt(352)],
+                means: [100],
+            };
+
+            const resp = continuousErrorBars(dataset);
+            assert.allClose(resp.array, [1.9667], 0.01);
+            assert.allClose(resp.arrayminus, [1.9667], 0.01);
         });
     });
 
