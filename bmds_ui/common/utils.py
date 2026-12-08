@@ -24,7 +24,7 @@ def random_string(samples: str = _random_string_pool, length: int = 12) -> str:
 
 
 def to_timestamp(dt: datetime) -> str:
-    return dt.strftime("%Y-%b-%d %H:%m %Z")
+    return dt.strftime("%Y-%b-%d %H:%M %Z")
 
 
 def get_bool(value: str | None) -> bool:
