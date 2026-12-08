@@ -114,6 +114,10 @@ class MainStore {
     async saveAnalysis() {
         this.rootStore.dataStore.cleanRows();
         this.rootStore.dataStore.validateAllDegrees();
+        if (this.unsupportedDegreeMessage) {
+            this.errorMessage = this.unsupportedDegreeMessage;
+            return;
+        }
         const url = this.config.editSettings.patchInputUrl,
             {csrfToken} = this.config.editSettings,
             revision = this.fingerprintEditRevision;
@@ -158,6 +162,10 @@ class MainStore {
         }
         if (this.isExecuting) {
             // don't execute if we're already executing
+            return;
+        }
+        if (this.unsupportedDegreeMessage) {
+            this.errorMessage = this.unsupportedDegreeMessage;
             return;
         }
         this.isExecuting = true;
@@ -445,6 +453,10 @@ class MainStore {
         this.isUpdateComplete = true;
         this.analysisSaved = data.inputs_valid;
         this.analysisValidated = data.inputs_valid;
+
+        if (this.canEdit && !this.errorMessage && this.unsupportedDegreeMessage) {
+            this.errorMessage = this.unsupportedDegreeMessage;
+        }
     }
 
     @action.bound loadAnalysisFromFile(file) {
@@ -726,6 +738,14 @@ class MainStore {
             this.hasAtLeastOneDatasetSelected &&
             this.hasAtLeastOneOptionSelected
         );
+    }
+
+    @computed get unsupportedDegreeMessage() {
+        const names = this.rootStore.dataOptionStore.unsupportedDegreeDatasetNames;
+        return names.length > 0
+            ? "Maximum Polynomial Degree 1 is no longer supported (use the Linear model). " +
+                  ` Select a degree for: ${names.join(", ")}.`
+            : "";
     }
     @computed get hasOutputs() {
         return _.isArray(this.executionOutputs);
