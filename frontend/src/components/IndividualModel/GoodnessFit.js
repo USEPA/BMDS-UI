@@ -84,7 +84,7 @@ const getDichotomousData = function (dataset, model) {
                     ff(gof.calc_mean[i]),
                     ff(gof.est_mean[i]),
                     useFF ? ff(gof.obs_sd[i]) : gof.obs_sd[i],
-                    ff(gof.calc_mean[i]),
+                    ff(gof.calc_sd[i]),
                     ff(gof.est_sd[i]),
                     ff(gof.residual[i]),
                 ];
