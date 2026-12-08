@@ -65,14 +65,15 @@ def build_frequentist_session(dataset, inputs, options, dataset_options) -> Sess
                     model_options.degree = degree
                     session.add_model(model_name, settings=model_options)
             elif dataset_type == ModelClass.NESTED_DICHOTOMOUS:
+                lsc_values = [LitterSpecificCovariate.Unused]
+                if model_options.litter_specific_covariate != LitterSpecificCovariate.Unused:
+                    lsc_values.append(model_options.litter_specific_covariate)
                 for lsc, ilc in itertools.product(
-                    [LitterSpecificCovariate.Unused, 999],
+                    lsc_values,
                     [IntralitterCorrelation.Zero, IntralitterCorrelation.Estimate],
                 ):
                     settings = model_options.model_copy()
-                    settings.litter_specific_covariate = (
-                        settings.litter_specific_covariate if lsc == 999 else lsc
-                    )
+                    settings.litter_specific_covariate = lsc
                     settings.intralitter_correlation = ilc
                     session.add_model(model_name, settings=settings)
             else:
