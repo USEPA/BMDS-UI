@@ -9,6 +9,7 @@ import {
     adverseDirectionOptions,
     allDegreeOptions,
     getDegreeOptions,
+    isUnsupportedDegree,
 } from "@/constants/dataConstants";
 
 import CheckboxInput from "../../common/CheckboxInput";
@@ -41,12 +42,25 @@ class DatasetModelOption extends Component {
                 {hasDegree ? (
                     <td>
                         <SelectInput
-                            choices={getDegreeOptions(dtype, dataset).map(option => {
-                                return {value: option.value, text: option.label};
-                            })}
+                            // choices={getDegreeOptions(dtype, dataset).map(option => {
+                            //     return {value: option.value, text: option.label};
+                            // })}
+                            choices={[
+                                ...(isUnsupportedDegree(dtype, option.degree)
+                                    ? [{value: 1, text: "1 (unsupported)"}]
+                                    : []),
+                                ...getDegreeOptions(dtype, dataset).map(option => {
+                                    return {value: option.value, text: option.label};
+                                }),
+                            ]}
                             onChange={value => updateOption(datasetId, "degree", parseInt(value))}
                             value={option.degree}
                         />
+                        {isUnsupportedDegree(dtype, option.degree) ? (
+                            <small className="text-danger d-block">
+                                Degree 1 is no longer supported. Select a degree.
+                            </small>
+                        ) : null}
                     </td>
                 ) : null}
                 {hasAdverseDirection ? (

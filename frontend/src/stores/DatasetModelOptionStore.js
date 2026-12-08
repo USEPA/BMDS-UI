@@ -1,7 +1,12 @@
 import _ from "lodash";
 import {action, computed, observable} from "mobx";
 
-import {datasetOptions, getDefaultDegree, getValidDegree} from "@/constants/dataConstants";
+import {
+    datasetOptions,
+    getDefaultDegree,
+    getValidDegree,
+    isUnsupportedDegree,
+} from "@/constants/dataConstants";
 
 class DatasetModelOptionStore {
     constructor(rootStore) {
@@ -16,6 +21,16 @@ class DatasetModelOptionStore {
 
     @computed get getModelType() {
         return this.rootStore.mainStore.model_type;
+    }
+
+    @computed get unsupportedDegreeDatasetNames() {
+        const datasets = this.rootStore.dataStore.datasets;
+        return this.options
+            .filter(o => isUnsupportedDegree(this.getModelType, o.degree))
+            .map(o => {
+                const ds = _.find(datasets, d => d.metadata.id === o.dataset_id);
+                return ds ? ds.metadata.name : `Dataset ${o.dataset_id}`;
+            });
     }
 
     @action.bound setDatasetOptions(options) {
