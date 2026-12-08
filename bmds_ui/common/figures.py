@@ -27,8 +27,7 @@ def punchcard(df: pd.DataFrame, color_scale: str = "viridis") -> Figure:
     d1 = df.set_index("day")
     start_day = d1.index.min()
     end_day = d1.index.max()
-    if (end_day - start_day).days < 30:
-        start_day - timedelta(days=30)
+    start_day = min(start_day, end_day - timedelta(days=30))
 
     d2 = pd.date_range(start_day, end_day, name="day").to_frame(name="tmp").drop(columns="tmp")
 
