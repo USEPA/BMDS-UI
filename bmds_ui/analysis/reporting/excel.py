@@ -105,11 +105,10 @@ def params_df(sessions: list[AnalysisSession]) -> pd.DataFrame:
                     extras = dict(
                         dataset_index=session.dataset_index,
                         option_index=session.option_index,
+                        analysis_type=analysis_type,
                         model_index=model_index,
                         model_name=model.name(),
                     )
-                    if not is_nested:
-                        extras["analysis_type"] = analysis_type
 
                     if is_nested:
                         data.extend(model.results.parameter_rows(extras=extras))
