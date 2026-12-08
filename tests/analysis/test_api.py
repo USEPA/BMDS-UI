@@ -145,7 +145,10 @@ class TestAnalysisViewSet:
         }
         response = client.patch(url, payload, format="json")
         assert response.status_code == 200
-        assert response.json()["inputs"] == payload["data"]
+        assert response.json()["inputs"] == {
+            **payload["data"],
+            "dataset_options": payload["data"].get("dataset_options", []),
+        }
 
         payload["data"] = {
             "dataset_type": "C",
@@ -167,7 +170,10 @@ class TestAnalysisViewSet:
         }
         response = client.patch(url, payload, format="json")
         assert response.status_code == 200
-        assert response.json()["inputs"] == payload["data"]
+        assert response.json()["inputs"] == {
+            **payload["data"],
+            "dataset_options": payload["data"].get("dataset_options", []),
+        }
 
     def test_patch_complete_continuous(self, complete_continuous):
         client = APIClient()
