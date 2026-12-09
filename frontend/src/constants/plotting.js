@@ -2,6 +2,7 @@ import _ from "lodash";
 
 import {continuousErrorBars, dichotomousErrorBars} from "@/utils/errorBars";
 import {ff} from "@/utils/formatters";
+import {plotlyEscape} from "@/utils/plotlyEscape";
 import {wrapText} from "@/utils/wrapText";
 
 import {Dtype} from "./dataConstants";
@@ -64,18 +65,18 @@ export const getResponse = dataset => {
         if (dataset.metadata.dose_units) {
             label = `${label} (${dataset.metadata.dose_units})`;
         }
-        return label;
+        return plotlyEscape(label);
     },
     getResponseLabel = function (dataset) {
         let label = dataset.metadata.response_name;
         if (dataset.metadata.response_units) {
             label = `${label} (${dataset.metadata.response_units})`;
         }
-        return label;
+        return plotlyEscape(label);
     },
     getDrLayout = function (dataset, _selected, _modal, _hover) {
         let layout = _.cloneDeep(doseResponseLayout);
-        layout.title.text = wrapText(dataset.metadata.name, 45, "<br>");
+        layout.title.text = wrapText(plotlyEscape(dataset.metadata.name), 45, "<br>");
         layout.xaxis.title.text = getDoseLabel(dataset);
         layout.yaxis.title.text = getResponseLabel(dataset);
         const xmin = _.min(dataset.doses) || 0,
@@ -208,13 +209,14 @@ export const getResponse = dataset => {
     getDrBmdLine = function (model, hexColor) {
         // https://plotly.com/python/marker-style/
         // https://plotly.com/javascript/reference/scatter/
-        let display_name = model.settings.verbose_name ?? model.name;
+        let display_name = plotlyEscape(model.settings.verbose_name ?? model.name);
         const data = [
             {
                 x: model.results.plotting.dr_x,
                 y: model.results.plotting.dr_y,
                 mode: "lines",
                 name: display_name,
+                meta: model.name,
                 hoverinfo: "y",
                 line: {
                     color: hexToRgbA(hexColor, 0.8),

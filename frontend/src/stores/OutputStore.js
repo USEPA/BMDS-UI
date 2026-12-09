@@ -1,3 +1,4 @@
+import {plotlyEscape} from "@/utils/plotlyEscape";
 import _ from "lodash";
 import {action, computed, observable, toJS} from "mobx";
 
@@ -332,7 +333,7 @@ class OutputStore {
         this.drModelModalIsMA = index === maIndex;
         if (
             !this.drModelModalIsMA &&
-            (!this.drModelSelected || this.drModelSelected[0].name !== model.name)
+            (!this.drModelSelected || this.drModelSelected[0].meta !== model.name)
         ) {
             this.drModelModal = getDrBmdLine(model, hoverColor);
         }
@@ -426,7 +427,7 @@ class OutputStore {
     buildBayesianPlotData(output) {
         const plot_data = [getDrDatasetPlotData(this.selectedDataset)];
         output.models.map((model, index) => {
-            let display_name = model.settings.verbose_name ?? model.name;
+            let display_name = plotlyEscape(model.settings.verbose_name ?? model.name);
             let bayesian_model = {
                 x: model.results.plotting.dr_x,
                 y: model.results.plotting.dr_y,
@@ -484,7 +485,7 @@ class OutputStore {
         if (model.results.bmdl) {
             data.push(
                 getBmdDiamond(
-                    model.name,
+                    plotlyEscape(model.name),
                     model.results.bmd,
                     model.results.bmdl,
                     model.results.bmdu,
@@ -554,7 +555,7 @@ class OutputStore {
     }
 
     @action.bound drPlotAddHover(model) {
-        if (this.drModelSelected && this.drModelSelected[0].name === model.name) {
+        if (this.drModelSelected && this.drModelSelected[0].meta === model.name) {
             return;
         }
         this.drModelHover = getDrBmdLine(model, hoverColor);
