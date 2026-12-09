@@ -1,3 +1,4 @@
+import {plotlyEscape} from "@/utils/plotlyEscape";
 import _ from "lodash";
 import {inject, observer} from "mobx-react";
 import PropTypes from "prop-types";
@@ -70,7 +71,7 @@ class SummaryPlot extends Component {
                     },
                     xaxis: {
                         title: {
-                            text: `Dose (${dose_units})`,
+                            text: `Dose (${plotlyEscape(dose_units)})`,
                         },
                     },
                     yaxis: {
@@ -122,7 +123,7 @@ class RawDataPlot extends Component {
                     return {
                         x: row[1],
                         y: row[2],
-                        name: `${row[0]} ${dose_units}`,
+                        name: plotlyEscape(`${row[0]} ${dose_units}`),
                         type: "scatter",
                         mode: "lines+markers",
                     };

@@ -12,6 +12,7 @@ import {
     getDrLayout,
     getResponse,
 } from "@/constants/plotting";
+import {plotlyEscape} from "@/utils/plotlyEscape";
 
 const getLayout = function (datasets) {
     let layout;
@@ -71,7 +72,7 @@ const getData = function (ma, datasets, models) {
                 color: colorCodes[index],
             },
             legendgroup: index,
-            name: `${dataset.metadata.name} ${model.name}`,
+            name: plotlyEscape(`${dataset.metadata.name} ${model.name}`),
         });
     });
 
