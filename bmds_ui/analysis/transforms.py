@@ -96,6 +96,7 @@ def build_model_settings(
             litter_specific_covariate=options["litter_specific_covariate"],
             bootstrap_iterations=options["bootstrap_iterations"],
             bootstrap_seed=options["bootstrap_seed"],
+            estimate_background=options["estimate_background"],
             priors=prior_cls,
         )
     elif dataset_type == pybmds.constants.ModelClass.MULTI_TUMOR:

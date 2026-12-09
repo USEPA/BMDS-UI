@@ -31,6 +31,27 @@ class TestOptions:
         assert res.degree == 0
         assert res.is_increasing is None
 
+    @pytest.mark.parametrize("estimate_background", [True, False])
+    def test_options_nested_dichotomous_estimate_background(self, estimate_background):
+        options = {
+            "bmr_type": 1,
+            "bmr_value": 0.1,
+            "confidence_level": 0.95,
+            "litter_specific_covariate": 1,
+            "bootstrap_iterations": 1000,
+            "bootstrap_seed": 0,
+            "estimate_background": estimate_background,
+        }
+        res = transforms.build_model_settings(
+            dataset_type=pybmds.constants.Dtype.NESTED_DICHOTOMOUS,
+            prior_class=transforms.PriorEnum.frequentist_restricted,
+            options=options,
+            dataset_options={},
+            model=None,
+            mcmc_options=None,
+        )
+        assert res.estimate_background is estimate_background
+
     def test_options_dichotomous(self):
         options = {
             "bmr_type": 0,
