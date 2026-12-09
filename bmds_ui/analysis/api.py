@@ -126,6 +126,12 @@ class AnalysisViewset(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
             raise exceptions.ValidationError("Invalid data for migration") from None
 
         migrated = update.analysis
+        ds_ids = [d.get("metadata", {}).get("id") for d in migrated.inputs.get("datasets", [])]
+        opt_ids = [o.get("dataset_id") for o in migrated.inputs.get("dataset_options", [])]
+        if ds_ids != opt_ids:
+            raise exceptions.ValidationError(
+                "This file's dataset options are out of order due and its results may be incorect."
+            )
         instance.inputs = migrated.inputs
         instance.outputs = migrated.outputs.model_dump(by_alias=True)
         instance.errors = migrated.errors
@@ -159,6 +165,7 @@ class AnalysisViewset(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
         if not isinstance(data, dict):
             raise exceptions.ValidationError("A `data` object is required")
 
+        validators.align_dataset_options(data)
         try:
             validators.validate_input(data, partial=partial)
         except ValidationError as err:

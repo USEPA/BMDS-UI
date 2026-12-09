@@ -81,6 +81,8 @@ class DatasetValidator(BaseModel):
             raise ValueError("Dataset IDs are not unique")
         if set(dataset_ids) != set(ds_option_ids):
             raise ValueError("Dataset IDs are not the same as dataset option IDs")
+        if dataset_ids != ds_option_ids:
+            raise ValueError("dataset_options must be in the same order as datasets")
         return self
 
 

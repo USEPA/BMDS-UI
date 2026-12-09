@@ -140,6 +140,11 @@ class DataStore {
             });
     }
 
+    @computed get selectedDatasetHasDuplicateDoses() {
+        const doses = (this.selectedDataset?.doses ?? []).filter(d => !isBlank(d));
+        return new Set(doses).size !== doses.length;
+    }
+
     @action.bound setDefaultsByDatasetType() {
         this.selectedDatasetId = null;
         this.datasets = [];

@@ -51,7 +51,10 @@ class Data extends Component {
                                             id="cochranArmitageButton"
                                             className="btn btn-primary"
                                             text="Cochran-Armitage Test"
-                                            disabled={!dataStore.canRunCochranArmitage}
+                                            disabled={
+                                                !dataStore.canRunCochranArmitage ||
+                                                dataStore.selectedDatasetHasDuplicateDoses
+                                            }
                                             onClick={() => dataStore.performCochranArmitage()}
                                         />
                                         <Button
@@ -60,6 +63,12 @@ class Data extends Component {
                                             text="About"
                                             onClick={() => dataStore.setAboutModal(true)}
                                         />
+                                        {dataStore.selectedDatasetHasDuplicateDoses && (
+                                            <div className="text-danger mt-2">
+                                                Doses must be unique to run the Cochran-Armitage
+                                                test.
+                                            </div>
+                                        )}
                                         <>
                                             {dataStore.showAboutModal ? (
                                                 <CochranArmitageAboutModal store={dataStore} />

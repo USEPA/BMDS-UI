@@ -1469,7 +1469,6 @@
             settings:
               bmr: 1.0
               alpha: 0.050000000000000044
-              burnin: 20
               degree: 0
               priors:
                 priors:
@@ -1505,7 +1504,6 @@
                   max_value: 1000.0
                   min_value: -1000.0
                   initial_value: 0.0
-              samples: 0
               bmr_type: 2
               disttype: 1
               tail_prob: 0.01
@@ -2631,7 +2629,6 @@
               alpha: 0.05
               bmr: 0.1
               bmr_type: 1
-              burnin: 20
               degree: 2
               name: ''
               priors:
@@ -2657,7 +2654,6 @@
                   stdev: 1.0
                   type: 2
                 variance_priors: null
-              samples: 100
           models:
           - model_class:
               id: 6
@@ -3386,7 +3382,6 @@
               alpha: 0.05
               bmr: 0.1
               bmr_type: 1
-              burnin: 20
               degree: 2
               name: ''
               priors:
@@ -3412,7 +3407,6 @@
                   stdev: 1.0
                   type: 2
                 variance_priors: null
-              samples: 100
           name: ''
           recommender: null
           selected:
@@ -4198,7 +4192,6 @@
               alpha: 0.05
               bmr: 0.1
               bmr_type: 1
-              burnin: 20
               degree: 3
               name: ''
               priors:
@@ -4224,7 +4217,6 @@
                   stdev: 0.0
                   type: 0
                 variance_priors: null
-              samples: 100
           - model_class:
               id: 5
               model_form_str: P[dose] = g + (1 - g) * CumNorm(a + b * Log(Dose))
@@ -4951,7 +4943,6 @@
               alpha: 0.05
               bmr: 0.1
               bmr_type: 1
-              burnin: 20
               degree: 3
               name: ''
               priors:
@@ -4977,7 +4968,6 @@
                   stdev: 0.0
                   type: 0
                 variance_priors: null
-              samples: 100
           name: ''
           recommender:
             results:
@@ -6032,7 +6022,6 @@
               bmr: 0.1
               name: ''
               alpha: 0.05
-              burnin: 20
               degree: 3
               priors:
                 priors:
@@ -6051,7 +6040,6 @@
                 overrides: null
                 prior_class: 0
                 variance_priors: null
-              samples: 100
               bmr_type: 1
             model_class:
               id: 3
@@ -6762,7 +6750,6 @@
               bmr: 0.1
               name: ''
               alpha: 0.05
-              burnin: 20
               degree: 3
               priors:
                 priors:
@@ -6781,7 +6768,6 @@
                 overrides: null
                 prior_class: 0
                 variance_priors: null
-              samples: 100
               bmr_type: 1
             model_class:
               id: 7
@@ -7828,7 +7814,6 @@
               bmr: 1.0
               name: ''
               alpha: 0.05
-              burnin: 20
               degree: 3
               priors:
                 priors:
@@ -7871,7 +7856,6 @@
                   max_value: 18.0
                   min_value: -18.0
                   initial_value: 0.0
-              samples: 0
               bmr_type: 2
               disttype: 1
               tail_prob: 0.01
@@ -9055,7 +9039,6 @@
                   bmr: 0.1
                   name: ''
                   alpha: 0.05
-                  burnin: 20
                   degree: 2
                   priors:
                     priors:
@@ -9080,7 +9063,6 @@
                     overrides: null
                     prior_class: 1
                     variance_priors: null
-                  samples: 100
                   bmr_type: 1
                 model_class:
                   id: 6
@@ -9790,7 +9772,6 @@
                   bmr: 0.1
                   name: ''
                   alpha: 0.05
-                  burnin: 20
                   degree: 1
                   priors:
                     priors:
@@ -9815,7 +9796,6 @@
                     overrides: null
                     prior_class: 1
                     variance_priors: null
-                  samples: 100
                   bmr_type: 1
                 model_class:
                   id: 6
@@ -14207,7 +14187,6 @@
               bmr: 1.0
               name: ''
               alpha: 0.05
-              burnin: 20
               degree: 3
               priors:
                 priors:
@@ -14250,7 +14229,6 @@
                   max_value: 18.0
                   min_value: -18.0
                   initial_value: 0.0
-              samples: 0
               bmr_type: 2
               disttype: 2
               tail_prob: 0.01
