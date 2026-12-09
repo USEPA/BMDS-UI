@@ -267,6 +267,7 @@ def bmds_complete_nd():
                 "bootstrap_seed": 0,
                 "confidence_level": 0.95,
                 "bootstrap_iterations": 1000,
+                "estimate_background": True,
                 "litter_specific_covariate": 1
             }
         ],
