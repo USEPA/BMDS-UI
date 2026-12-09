@@ -59,7 +59,7 @@ const getDichotomousData = function (dataset, model) {
             }),
         };
     },
-    getContinuousLognormalData = function (dataset, dtype, model) {
+    getContinuousLognormalData = function (_dataset, dtype, model) {
         const gof = model.results.gof,
             useFF = dtype === Dtype.CONTINUOUS_INDIVIDUAL;
 
@@ -76,15 +76,15 @@ const getDichotomousData = function (dataset, model) {
                 "Scaled Residual",
             ],
             colWidths: [10, 10, 10, 12, 12, 12, 10, 12, 12],
-            rows: dataset.doses.map((dose, i) => {
+            rows: gof.dose.map((dose, i) => {
                 return [
                     ff(dose),
-                    dataset.ns[i],
+                    gof.size[i],
                     useFF ? ff(gof.obs_mean[i]) : gof.obs_mean[i],
                     ff(gof.calc_mean[i]),
                     ff(gof.est_mean[i]),
                     useFF ? ff(gof.obs_sd[i]) : gof.obs_sd[i],
-                    ff(gof.calc_mean[i]),
+                    ff(gof.calc_sd[i]),
                     ff(gof.est_sd[i]),
                     ff(gof.residual[i]),
                 ];
