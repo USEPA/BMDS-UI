@@ -101,9 +101,9 @@ export const getResponse = dataset => {
         // determine whether to position legend to the left or right; auto doesn't work
         const maxResponseIndex = response.indexOf(_.max(response)),
             maxResponseDose = dataset.doses[maxResponseIndex],
-            doseRange = _.max(dataset.doses) - _.min(dataset.doses);
+            doseMidpoint = (xmin + xmax) / 2;
 
-        if (maxResponseDose < doseRange / 2) {
+        if (maxResponseDose < doseMidpoint) {
             layout.legend.xanchor = "right";
             layout.legend.x = 1;
         } else {

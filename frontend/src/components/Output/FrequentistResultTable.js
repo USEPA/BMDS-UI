@@ -203,10 +203,8 @@ class RecommendationTd extends Component {
         const {name} = data.model,
             popoverTitle = `${name}: ${getModelBinLabel(selectedFrequentist, data.index)}`,
             popoverContent =
-                getModelBinText(selectedFrequentist, data.index)
-                    .toString()
-                    .split(",")
-                    .join("<br/>") || "<i>No notes.</i>";
+                getModelBinText(selectedFrequentist, data.index).join("<br/>") ||
+                "<i>No notes.</i>";
 
         return store.showInlineNotes ? (
             <td headers="rec">
