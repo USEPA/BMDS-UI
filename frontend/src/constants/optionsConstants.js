@@ -43,7 +43,6 @@ export const options = {
         {value: 1, label: "Abs. Dev."},
         {value: 4, label: "Point"},
         {value: 6, label: "Hybrid-Extra Risk"},
-        {value: 7, label: "Hybrid-Added Risk"},
     ],
     isHybridBmr = function (val) {
         return val === 6 || val === 7;
