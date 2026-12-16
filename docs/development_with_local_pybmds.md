@@ -151,7 +151,7 @@ _This step needs to be repeated when bmdscore source code changes._
 cd "C:\Users\srizwan\PROJECTS\BMDS\bmds-ui"
 .venv\Scripts\activate
 pip uninstall pybmds
-uv pip install -e "../bmds" -v
+uv --system-certs pip install -e "../bmds" -v
 ```
 
 Copy DLLs next to pyd file so Windows can always find them
@@ -167,7 +167,7 @@ run
 
 ```bash
 # Terminal #1
-uv pip install -e ".[pg,dev]"
+uv --system-certs pip install -e ".[pg,dev]"
 poe sync-dev
 poe run-py
 ```
