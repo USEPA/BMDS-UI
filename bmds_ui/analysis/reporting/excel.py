@@ -14,9 +14,9 @@ def add_session(
     models: list, dataset_index: int, option_index: int, analysis_type: str, session: Session
 ) -> None:
     # Model-average priors/posteriors are stored in model-average order, which can differ
-    # frpm session.models order (LOUD sorts models), so look them up by model identity. 
+    # frpm session.models order (LOUD sorts models), so look them up by model identity.
     ma_weight_lookup: dict[int, tuple[float, float]] = {}
-    if session.model_average: 
+    if session.model_average:
         ma_results = session.model_average.results
         ma_weight_lookup = {
             id(ma_model): (ma_results.priors[idx], ma_results.posteriors[idx])
