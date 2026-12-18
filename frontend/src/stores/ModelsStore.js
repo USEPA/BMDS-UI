@@ -17,6 +17,7 @@ const model_subtypes = [
 ];
 
 const frequentist_model_types = ["frequentist_restricted", "frequentist_unrestricted"];
+const PRIOR_WEIGHT_DECIMALS = 10;
 
 class ModelsStore {
     constructor(rootStore) {
@@ -139,7 +140,39 @@ class ModelsStore {
 
     @action.bound setModels(models) {
         this.models = models;
+        this.normalizeNearEqualPriorWeights(mc.TOXICR_BAYESIAN);
+        this.normalizeNearEqualPriorWeights(mc.LOUD_BAYESIAN);
         this.setDefaultsByDatasetType();
+    }
+
+    @action.bound normalizeNearEqualPriorWeights(name) {
+        const selected = this.models?.[name];
+        if (!Array.isArray(selected) || selected.length < 2) {
+            return;
+        }
+
+        const weights = selected
+            .map(obj => Number(obj?.prior_weight))
+            .filter(weight => Number.isFinite(weight));
+
+        if (weights.length !== selected.length) {
+            return;
+        }
+
+        const minWeight = Math.min(...weights);
+        const maxWeight = Math.max(...weights);
+        const nearlyEqualTolerance = 1e-12;
+
+        if (maxWeight - minWeight > nearlyEqualTolerance) {
+            return;
+        }
+
+        const factor = 10 ** PRIOR_WEIGHT_DECIMALS;
+        const equalWeight = Math.trunc((this.prior_weight / selected.length) * factor) / factor;
+
+        selected.forEach(obj => {
+            obj.prior_weight = equalWeight;
+        });
     }
 
     @action.bound enableAll(name, checked) {
@@ -223,9 +256,16 @@ class ModelsStore {
     }
 
     @action.bound setDefaultPriorWeights(name) {
-        const value = parseFloat((this.prior_weight / this.models[name].length).toFixed(4));
-        this.models[name].forEach(obj => {
-            obj.prior_weight = value;
+        const selected = this.models[name] ?? [];
+        const count = selected.length;
+        if (!count) {
+            return;
+        }
+
+        const factor = 10 ** PRIOR_WEIGHT_DECIMALS;
+        const equalWeight = Math.trunc((this.prior_weight / count) * factor) / factor;
+        selected.forEach(obj => {
+            obj.prior_weight = equalWeight;
         });
     }
 

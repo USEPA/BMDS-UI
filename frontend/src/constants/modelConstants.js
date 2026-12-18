@@ -183,47 +183,47 @@ const allContinuous = ["Exponential-M3", "Exponential-M5", "Hill", "Linear", "Po
             loud_bayesian: [
                 {
                     model: "Dichotomous-Hill",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Dichotomous-Hill",
                 },
                 {
                     model: "Gamma",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Gamma",
                 },
                 {
                     model: "Logistic",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Logistic",
                 },
                 {
                     model: "LogLogistic",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "LogLogistic",
                 },
                 {
                     model: "LogProbit",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "LogProbit",
                 },
                 {
                     model: "Multistage",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Multistage",
                 },
                 {
                     model: "Probit",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Probit",
                 },
                 {
                     model: "Quantal Linear",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Quantal Linear",
                 },
                 {
                     model: "Weibull",
-                    prior_weight: 0.1111,
+                    prior_weight: 0.1111111111,
                     _displayName: "Weibull",
                 },
             ],
