@@ -118,7 +118,7 @@ class ModelListSchema(BaseModel):
     def _ensure_sum_to_one(seq, err_msg):
         if seq:
             weights = sum(b.prior_weight for b in seq)
-            if not np.isclose(weights, 1.0, atol=1e-8):
+            if not np.isclose(weights, 1.0, rtol=0.0, atol=1e-8):
                 raise PydanticCustomError("weights_sum", err_msg)
 
     @field_validator("loud_bayesian", "toxicr_bayesian", mode="after")
