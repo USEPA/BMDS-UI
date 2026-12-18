@@ -168,7 +168,7 @@ run
 ```bash
 # Terminal #1
 uv --system-certs pip install -e ".[pg,dev]"
-poe sync-dev
+uv --system-certs pip install -e ".[dev,docs]"
 poe run-py
 ```
 
