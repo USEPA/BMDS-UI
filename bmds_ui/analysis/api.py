@@ -362,7 +362,7 @@ class AnalysisViewset(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
         if match is None:
             raise exceptions.NotFound("No output found for given dataset_index and option_index")
         if match.get("loud_bayesian") is None:
-            raise exceptions.notFound("No LOUD Bayesian sesison found for this output")
+            raise exceptions.NotFound("No LOUD Bayesian sesison found for this output")
 
         # Version guard
         stored_version = instance.outputs.get("bmds_python_version")
