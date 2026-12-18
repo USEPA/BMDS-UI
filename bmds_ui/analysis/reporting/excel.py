@@ -13,6 +13,16 @@ from ..executor import AnalysisSession, MultiTumorSession
 def add_session(
     models: list, dataset_index: int, option_index: int, analysis_type: str, session: Session
 ) -> None:
+    # Model-average priors/posteriors are stored in model-average order, which can differ
+    # frpm session.models order (LOUD sorts models), so look them up by model identity.
+    ma_weight_lookup: dict[int, tuple[float, float]] = {}
+    if session.model_average:
+        ma_results = session.model_average.results
+        ma_weight_lookup = {
+            id(ma_model): (ma_results.priors[idx], ma_results.posteriors[idx])
+            for idx, ma_model in enumerate(session.model_average.models)
+        }
+
     # add a row for each model
     for model_index, model in enumerate(session.models):
         d: dict[str, Any] = dict(
@@ -29,8 +39,9 @@ def add_session(
             session.recommender.results.update_record(d, model_index)
             session.selected.update_record(d, model_index)
 
-        if session.model_average:
-            session.model_average.results.update_record_weights(d, model_index)
+        if id(model) in ma_weight_lookup:
+            prior, posterior = ma_weight_lookup[id(model)]
+            d.update(model_prior=prior, model_posterior=posterior)
 
         models.append(d)
 

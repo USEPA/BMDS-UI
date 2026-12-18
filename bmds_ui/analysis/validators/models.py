@@ -118,14 +118,14 @@ class ModelListSchema(BaseModel):
     def _ensure_sum_to_one(seq, err_msg):
         if seq:
             weights = sum(b.prior_weight for b in seq)
-            if not np.isclose(weights, 1.0, atol=0.005):
+            if not np.isclose(weights, 1.0, rtol=0.0, atol=1e-8):
                 raise PydanticCustomError("weights_sum", err_msg)
 
     @field_validator("loud_bayesian", "toxicr_bayesian", mode="after")
     @classmethod
     def check_bayes(cls, v, info):
         label = "LOUD" if info.field_name == "loud_bayesian" else "ToxicR"
-        cls._ensure_sum_to_one(v, f"Prior weight in {label} Bayesian does not sum to 1 ± 0.005")
+        cls._ensure_sum_to_one(v, f"Prior weight in {label} Bayesian does not sum to 1 ± 1e-8")
         return v
 
     @model_validator(mode="after")

@@ -238,7 +238,7 @@ class TestModelValidation:
         }
         with pytest.raises(ValidationError) as err:
             validators.validate_models(dtype, data)
-        assert "Prior weight in ToxicR Bayesian does not sum to 1 ± 0.005" in str(err.value)
+        assert "Prior weight in ToxicR Bayesian does not sum to 1 ± 1e-8" in str(err.value)
 
         # assert loud duplicates
         data = {
@@ -261,7 +261,7 @@ class TestModelValidation:
         }
         with pytest.raises(ValidationError) as err:
             validators.validate_models(dtype, data)
-        assert "Prior weight in LOUD Bayesian does not sum to 1 ± 0.005" in str(err.value)
+        assert "Prior weight in LOUD Bayesian does not sum to 1 ± 1e-8" in str(err.value)
 
     def test_continuous(self):
         dtype = Dtype.CONTINUOUS
@@ -326,7 +326,7 @@ class TestModelValidation:
                     ]
                 },
             )
-        assert "Prior weight in LOUD Bayesian does not sum to 1 ± 0.005" in str(err.value)
+        assert "Prior weight in LOUD Bayesian does not sum to 1 ± 1e-8" in str(err.value)
 
 
 class TestOptionSetValidation:
