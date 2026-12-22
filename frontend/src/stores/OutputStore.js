@@ -138,8 +138,14 @@ class OutputStore {
         // If inputs have changed since execution (for example changing model type),
         // cached output indexes may no longer map to current datasets/options.
         // Treat these as unavailable instead of allowing downstream crashes.
+        const modelOptions = this.rootStore.optionsStore.optionsList?.[output.option_index];
+
+        // Multitumor outputs span all enabled datasets and are stored with dataset_index = -1,
+        // so only the option set can be checked.
+        if (this.isMultiTumor) {
+            return modelOptions ? output : null;
+        }
         const dataset = this.rootStore.dataStore.datasets?.[output.dataset_index],
-            modelOptions = this.rootStore.optionsStore.optionsList?.[output.option_index],
             datasetOptions = this.rootStore.dataOptionStore.options?.[output.dataset_index];
 
         return dataset && modelOptions && datasetOptions ? output : null;
