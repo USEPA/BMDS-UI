@@ -93,19 +93,19 @@ def complete_continuous_multi_loud():
             "loud_bayesian": [
                 {
                     "model": "Power",
-                    "prior_weight": 0.3333,
+                    "prior_weight": 0.5,
                     "dist_type": 1,
                     "_displayName": "Power (CV)",
                 },
                 {
                     "model": "Hill",
-                    "prior_weight": 0.3333,
+                    "prior_weight": 0.25,
                     "dist_type": 1,
                     "_displayName": "Hill (CV)",
                 },
                 {
                     "model": "Exponential-M3",
-                    "prior_weight": 0.3333,
+                    "prior_weight": 0.25,
                     "dist_type": 1,
                     "_displayName": "Exponential-M3 (CV)",
                 },
