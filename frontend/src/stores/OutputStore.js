@@ -130,7 +130,25 @@ class OutputStore {
         const key = `${manifestEntry.dataset_index}-${manifestEntry.option_index}`;
 
         // read selected output from cache
-        return this.outputCache[key] || null;
+        const output = this.outputCache[key] || null;
+        if (!output) {
+            return null;
+        }
+
+        // If inputs have changed since execution (for example changing model type),
+        // cached output indexes may no longer map to current datasets/options.
+        // Treat these as unavailable instead of allowing downstream crashes.
+        const modelOptions = this.rootStore.optionsStore.optionsList?.[output.option_index];
+
+        // Multitumor outputs span all enabled datasets and are stored with dataset_index = -1,
+        // so only the option set can be checked.
+        if (this.isMultiTumor) {
+            return modelOptions ? output : null;
+        }
+        const dataset = this.rootStore.dataStore.datasets?.[output.dataset_index],
+            datasetOptions = this.rootStore.dataOptionStore.options?.[output.dataset_index];
+
+        return dataset && modelOptions && datasetOptions ? output : null;
     }
 
     @computed get selectedLOUDParameters() {
@@ -195,23 +213,35 @@ class OutputStore {
     }
 
     @computed get selectedDataset() {
-        const dataset_index = this.selectedOutput.dataset_index;
-        return this.rootStore.dataStore.datasets[dataset_index];
+        const output = this.selectedOutput;
+        if (!output) {
+            return null;
+        }
+        return this.rootStore.dataStore.datasets?.[output.dataset_index] ?? null;
     }
 
     @computed get selectedModelOptions() {
-        const index = this.selectedOutput.option_index;
-        return this.rootStore.optionsStore.optionsList[index];
+        const output = this.selectedOutput;
+        if (!output) {
+            return null;
+        }
+        return this.rootStore.optionsStore.optionsList?.[output.option_index] ?? null;
     }
 
     @computed get selectedDatasetOptions() {
-        const index = this.selectedOutput.dataset_index;
-        return this.rootStore.dataOptionStore.options[index];
+        const output = this.selectedOutput;
+        if (!output) {
+            return null;
+        }
+        return this.rootStore.dataOptionStore.options?.[output.dataset_index] ?? null;
     }
 
     @computed get selectedDatasetCochranArmitage() {
-        const index = this.selectedOutput.dataset_index;
-        return this.cochranArmitage[index];
+        const output = this.selectedOutput;
+        if (!output || !this.cochranArmitage) {
+            return null;
+        }
+        return this.cochranArmitage[output.dataset_index] ?? null;
     }
 
     @computed get showContinuousDatasetFootnote() {
